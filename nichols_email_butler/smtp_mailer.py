@@ -20,12 +20,12 @@ class SmtpMailer:
     def send(self, message: MessageDraft):
         with smtplib.SMTP(self._smtp_host, self._smtp_port) as smtp:
             smtp.set_debuglevel(1)  # affiche le dialogue SMTP, comme swaks
-            smtp.ehlo(self._ehlo)  # personnalise le EHLO
+            smtp.ehlo(message.sender_domain)  # personnalise le EHLO
             smtp.starttls()
-            smtp.ehlo(self._ehlo)
+            smtp.ehlo(message.sender_domain)
             smtp.login(self._username, self._password)
             smtp.send_message(
-                msg,
-                from_addr="abc@hotline.frf",
-                to_addrs=["destinataire@navi.land"],
+                message.mime,
+                from_addr=message.sender.email,
+                to_addrs=message.recipients_emails
             )

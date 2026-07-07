@@ -1,0 +1,13 @@
+[smtp.server]
+host = ""
+port = 587
+username = ""
+password = ""
+
+[smtp.default_headers]
+ehlo = ""
+from = ""
+to = ""
+subject = ""
+date = ""
+message_id = ""
