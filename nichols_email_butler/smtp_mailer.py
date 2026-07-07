@@ -1,0 +1,31 @@
+import smtplib
+
+from config import Config
+from email_message import EmailMessage
+
+
+class SmtpMailer:
+    def __init__(self, config: Config):
+        self._config = config
+
+        # SMTP Server config
+        self._smtp_host = config["smtp.server.host"]
+        self._smtp_port = config["smtp.server.port"]
+        self._username = config["smtp.server.username"]
+        self._password = config["smtp.server.password"]
+
+        # SMTP Headers config
+        self._default_ehlo = config["smtp.default_headers.ehlo"]
+
+    def send(self, message: EmailMessage):
+        with smtplib.SMTP(self._smtp_host, self._smtp_port) as smtp:
+            smtp.set_debuglevel(1)  # affiche le dialogue SMTP, comme swaks
+            smtp.ehlo(self._ehlo)  # personnalise le EHLO
+            smtp.starttls()
+            smtp.ehlo(self._ehlo)
+            smtp.login(self._username, self._password)
+            smtp.send_message(
+                msg,
+                from_addr="abc@hotline.frf",
+                to_addrs=["destinataire@navi.land"],
+            )
