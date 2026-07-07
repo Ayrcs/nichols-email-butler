@@ -1,7 +1,7 @@
 import smtplib
 
 from config import Config
-from email_message import EmailMessage
+from message_draft import MessageDraft
 
 
 class SmtpMailer:
@@ -17,7 +17,7 @@ class SmtpMailer:
         # SMTP Headers config
         self._default_ehlo = config["smtp.default_headers.ehlo"]
 
-    def send(self, message: EmailMessage):
+    def send(self, message: MessageDraft):
         with smtplib.SMTP(self._smtp_host, self._smtp_port) as smtp:
             smtp.set_debuglevel(1)  # affiche le dialogue SMTP, comme swaks
             smtp.ehlo(self._ehlo)  # personnalise le EHLO

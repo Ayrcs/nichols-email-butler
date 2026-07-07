@@ -1,3 +1,5 @@
 class SenderPersona:
     def __init__(self):
-        pass
+        self._email = None
+        self._phone = None
+        self._age = None
