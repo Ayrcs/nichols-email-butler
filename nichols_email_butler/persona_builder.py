@@ -24,10 +24,17 @@ class PersonaBuilder:
         À partir du texte suivant, génère un JSON compatible avec la classe Persona.
 
         Règles :
-        - retourne uniquement du JSON valide
-        - utilise les noms exacts des champs Python
-        - utilise null si une information est inconnue
-        - n’invente pas d’informations absentes
+        - Retourne uniquement du JSON valide, sans Markdown, sans commentaire et sans texte autour.
+        - Utilise uniquement les noms exacts des champs Python présents dans le schéma.
+        - Tu dois créer une persona fictive complète, cohérente et réaliste à partir des informations fournies.
+        - Tu dois inventer les champs manquants lorsque cela améliore la cohérence du personnage.
+        - Les informations inventées doivent rester plausibles, sobres et proches de la réalité professionnelle du profil décrit.
+        - Si une entreprise est mentionnée, utilise un domaine email plausible correspondant à cette entreprise, par exemple prenom.nom@samsung.com pour Samsung ou prenom.nom@backmarket.com pour Back Market.
+        - Si un poste, une entreprise, un secteur ou un objectif est donné, déduis les responsabilités, priorités, contraintes, style de communication et attentes professionnelles cohérentes.
+        - N'utilise null que si aucune valeur plausible ne peut être déduite ou inventée sans devenir incohérente.
+        - N'écris jamais "None", "N/A" ou "unknown" sous forme de chaîne. Utilise null, une liste vide ou une valeur inventée plausible.
+        - Garde un style réaliste : évite les détails trop romancés, les intitulés excessifs, les compétences invérifiables ou les informations sensibles inutiles.
+        - Respecte les types attendus par le schéma : string, number, list ou null selon le champ.
         
         Schéma :
         {Persona.schema_for_llm()}
